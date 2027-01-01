@@ -1,0 +1,95 @@
+/* ══ 13. VIDEO PLAYER ═════════════════════════════════════════════════════
+   Everything on top of video stays dark, in the light theme too. The line on top, round glass buttons below */
+.osdHeader, .videoOsdBottom, .upNextContainer, .upNextDialog, .iconOsd, .skip-button-container, .subtitleSync { color-scheme: dark; }
+.osdHeader { background: linear-gradient(180deg, rgb(0 0 0 / 0.6), transparent) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding-top: 8px; }
+.osdHeader .MuiIconButton-root { width: 44px; height: 44px; color: #fff; }
+.osdHeader .MuiTypography-root { font: 700 1.125rem/1.5rem var(--chf-font); color: #fff; margin-inline-start: 8px; }
+.videoOsdBottom { --glass: rgb(0 0 0 / 0.45); background: linear-gradient(0deg, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.35) 50%, transparent) !important; padding: 90px 24px 16px !important; color: #fff; }
+.videoOsdBottom .osdControls { padding: 0 !important; background: none; display: grid; grid-template-columns: repeat(5, auto) minmax(0, 1fr) repeat(10, auto); align-items: center; }
+.videoOsdBottom :is(.osdMainTextContainer, .osdSecondaryMediaInfo) { grid-column: 1 / -1; padding: 0 4px 4px; }
+.videoOsdBottom .osdMainTextContainer:not(:has(:not(:empty, .hide, .hide *))) { display: none; }
+.videoOsdBottom .osdControls > .flex-direction-row, .videoOsdBottom .buttons { display: contents; }
+.videoOsdBottom .osdControls > .flex-direction-row > .sliderContainer { grid-column: 1 / -1; grid-row: 3; margin: 0 -8px 6px !important; }
+.videoOsdBottom :is(.osdPositionText, .osdDurationText, .osdTimeText) { grid-row: 4; font-variant-numeric: tabular-nums; font-weight: 500; font-size: 0.875rem; line-height: 40px; margin: 0 !important; padding: 0 !important; white-space: nowrap; z-index: 1; }
+.videoOsdBottom .osdPositionText { grid-column: 3; padding-inline-start: 24px !important; }
+.videoOsdBottom .osdDurationText { grid-column: 4; }
+.videoOsdBottom .osdDurationText::before { content: " / "; white-space: pre; }
+.videoOsdBottom .osdTimeText { grid-column: 5; padding-inline-end: 16px !important; color: rgb(255 255 255 / 0.8); font-weight: 400; }
+.videoOsdBottom .osdTimeText > span:not(:empty)::before { content: "·"; margin-inline: 8px -4px; }
+.videoOsdBottom .osdControls::before { content: ""; grid-area: 4 / 3 / 5 / 6; align-self: stretch; margin-inline-start: 8px; border-radius: 20px; background: var(--glass); }
+.videoOsdBottom .buttons::after { content: ""; grid-area: 4 / 7 / 5 / -1; align-self: stretch; border-radius: 20px; background: var(--glass); }
+.videoOsdBottom .buttons > * { grid-row: 4; z-index: 1; }
+.videoOsdBottom .buttons > div:first-child { grid-column: 1; display: flex; gap: 8px; }
+.videoOsdBottom .buttons > .volumeButtons { grid-column: 2; display: flex; align-items: center; margin-inline-start: 8px; border-radius: 20px; background: var(--glass); }
+.videoOsdBottom .buttons > .btnUserRating { grid-column: 7; } .videoOsdBottom .buttons > .btnSubtitles { grid-column: 8; } .videoOsdBottom .buttons > .btnAudio { grid-column: 9; } .videoOsdBottom .buttons > .btnVideoOsdSettings { grid-column: 10; }
+.videoOsdBottom .buttons > .btnAirPlay { grid-column: 11; } .videoOsdBottom .buttons > .btnPip { grid-column: 12; } .videoOsdBottom .buttons > .btnFullscreen { grid-column: 16; }
+.videoOsdBottom .paper-icon-button-light { width: 44px; height: 40px; padding: 0 !important; margin: 0 !important; display: inline-grid; place-items: center; border-radius: 20px; color: #fff; }
+.videoOsdBottom .paper-icon-button-light.hide { display: none; }
+.videoOsdBottom .paper-icon-button-light .material-icons { font-size: 1.5rem; }
+.videoOsdBottom .buttons > div:first-child > button { width: 40px; border-radius: 50%; background: var(--glass); }
+.videoOsdBottom .btnPause .material-icons { font-size: 1.75rem; }
+@media (hover: hover) { .videoOsdBottom .paper-icon-button-light:hover:not(:disabled) { background: rgb(255 255 255 / 0.18); color: #fff; } }
+/* the line: grey, buffered, red. Thicker under the mouse, the red dot only then */
+:is(.videoOsdBottom .osdPositionSlider, .nowPlayingBarPositionSlider, .nowPlayingPositionSlider) ~ .mdl-slider-background-flex-container { --chf-text: var(--chf-red); }
+.videoOsdBottom .osdPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-flex { background: rgb(255 255 255 / 0.25) !important; transition: height 0.1s, margin 0.1s; }
+:is(.videoOsdBottom .osdPositionSlider, .nowPlayingBarPositionSlider, .nowPlayingPositionSlider) ~ .mdl-slider-background-flex-container .mdl-slider-background-lower { background: linear-gradient(90deg, var(--chf-red) 80%, var(--chf-red-2)) !important; }
+.videoOsdBottom .sliderContainer:hover .osdPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-flex { height: 6px !important; margin-top: -3px !important; }
+:is(.osdPositionSlider, .nowPlayingBarPositionSlider, .nowPlayingPositionSlider)::-webkit-slider-thumb { background: var(--chf-red) !important; }
+:is(.osdPositionSlider, .nowPlayingBarPositionSlider, .nowPlayingPositionSlider)::-moz-range-thumb { background: var(--chf-red) !important; }
+@media (hover: hover) and (pointer: fine) {
+    :is(.osdPositionSlider, .nowPlayingBarPositionSlider):not(:hover, :focus-visible, :active)::-webkit-slider-thumb { opacity: 0 !important; }
+    :is(.osdPositionSlider, .nowPlayingBarPositionSlider):not(:hover, :focus-visible, :active)::-moz-range-thumb { opacity: 0 !important; }
+}
+.osdVolumeSliderContainer { width: 6em !important; margin-inline-end: 10px; }
+.sliderMarker { background: #fff !important; width: 3px !important; z-index: 1; }
+.osdPoster img { border-radius: var(--chf-r-12); }
+.upNextContainer, .upNextDialog { background: rgb(28 28 28 / 0.95) !important; border: 0; border-radius: var(--chf-r-12) !important; padding: 16px !important; color: #fff; right: 24px !important; bottom: 24px !important; box-shadow: var(--chf-shadow); }
+.upNextDialog-poster-img, .upNextDialog-poster img { border-radius: var(--chf-r-8); }
+.upNextDialog-countdownText { color: #fff !important; font-weight: 700; }
+.skip-button, .skip-button-container .skip-button { border-radius: var(--chf-r-pill) !important; background: #f1f1f1 !important; color: #0f0f0f !important; font-weight: 500 !important; font-size: 0.875rem !important; min-height: 40px; padding: 0 1.4em !important; border: 0 !important; box-shadow: none; }
+.skip-button:hover { background: #d9d9d9 !important; }
+.syncPlayIconCircle { border-radius: 50%; }
+.subtitleSync .subtitleSyncContainer { border-radius: var(--chf-r-12); background: rgb(28 28 28 / 0.95); }
+/* Volume / brightness */
+.iconOsd { background: rgb(0 0 0 / 0.6); color: #fff; border-radius: var(--chf-r-12); box-shadow: none; top: 80px; right: 24px; }
+.iconOsdProgressOuter { background: rgb(255 255 255 / 0.3); border-radius: 2px; height: 4px; overflow: hidden; } .iconOsdProgressInner { background: #fff; }
+
+/* ══ 14. MUSIC: bar, queue, lyrics ════════════════════════════════════════ */
+.nowPlayingBar { --chf-nav-h: 0px; left: 0 !important; width: auto !important; right: 0; background: var(--chf-s1) !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; z-index: 1150; }
+.nowPlayingBarTop { position: relative; height: 72px !important; box-sizing: border-box; padding: 4px 16px 0 !important; border: 0 !important; }
+.nowPlayingBarPositionContainer { top: 0 !important; left: -8px !important; right: -8px !important; width: auto !important; height: 0 !important; position: absolute !important; }
+.nowPlayingBarPositionContainer .mdl-slider-background-flex { height: 2px !important; margin-top: -1px !important; border-radius: 0; }
+.nowPlayingBarPositionContainer:hover .mdl-slider-background-flex { height: 4px !important; margin-top: -2px !important; }
+.nowPlayingBarInfoContainer { overflow: visible; gap: 16px; }
+.nowPlayingImage { width: 40px !important; height: 40px !important; border-radius: var(--chf-r-4); background-size: cover !important; background-position: center !important; flex: none; margin: 0 !important; }
+.nowPlayingBarText { margin: 0 !important; font-weight: 500; font-size: 1rem; line-height: 1.25rem; }
+.nowPlayingBarText a { color: inherit !important; }
+.nowPlayingBarSecondaryText { font-weight: 400; font-size: 0.875rem; color: var(--chf-dim); }
+.nowPlayingBarCurrentTime { font-variant-numeric: tabular-nums; color: var(--chf-dim); font-size: 0.75rem; margin-left: 8px; }
+.nowPlayingBar .mediaButton { width: 40px; height: 40px; padding: 0 !important; display: inline-grid; place-items: center; font-size: 1rem; color: var(--chf-text); }
+.nowPlayingBar .mediaButton.hide { display: none; }
+.nowPlayingBar .mediaButton .material-icons { font-size: 1.5rem; }
+.nowPlayingBarCenter .playPauseButton .material-icons { font-size: 2.25rem; }
+.nowPlayingBarCenter .playPauseButton { width: 48px; height: 48px; }
+.nowPlayingBarRight { gap: 2px; }
+.nowPlayingBar .buttonActive { background: var(--chf-tonal); }
+/* the side menu ends above the bar */
+body:has(.nowPlayingBar:not(.hide, .nowPlayingBar-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root:has(> :nth-child(2)) { padding-bottom: 84px; }
+
+.nowPlayingPageImage, .nowPlayingPageImageContainer img { border-radius: var(--chf-r-12) !important; }
+.nowPlayingPageImageContainer .cardScalable, .nowPlayingPageImageContainerNoAlbum { border-radius: var(--chf-r-12); overflow: hidden; }
+.nowPlayingInfoContainer { background: var(--chf-tonal); border: 0; border-radius: var(--chf-r-16); padding: 24px !important; margin: 8px var(--chf-side) 0 !important; box-sizing: border-box; width: auto !important; }
+.nowPlayingPageTitle, .nowPlayingSongName { font: 700 1.5rem/2rem var(--chf-font) !important; }
+.nowPlayingAlbum, .nowPlayingArtist { color: var(--chf-dim); } .nowPlayingInfoContainerMedia .button-link { color: inherit !important; }
+.nowPlayingInfoButtons .btnPlayPause { width: 64px; height: 64px; padding: 0 !important; margin: 0 8px !important; display: inline-grid; place-items: center; background: var(--chf-main) !important; color: var(--chf-on-main) !important; border-radius: 50%; }
+.nowPlayingInfoButtons .btnPlayPause .material-icons { font-size: 2.4rem; font-variation-settings: "FILL" 1; }
+.nowPlayingInfoButtons .pause_circle_filled::before { content: "\e034" !important; } .nowPlayingInfoButtons .play_circle_filled::before { content: "\e037" !important; }
+.nowPlayingPlaylist, .playlistSection { background: none !important; }
+.playlistSectionButton { background: none !important; }
+.playlist .listItem:has(.playlistIndexIndicatorImage) { background: var(--chf-tonal); }
+.listItem .playlistIndexIndicatorImage.playlistIndexIndicatorImage { background: var(--chf-text) !important; border-radius: 0 !important; -webkit-mask: url(assets/img/equalizer.gif) center no-repeat; mask: url(assets/img/equalizer.gif) center no-repeat; }
+.listItem .playlistIndexIndicatorImage.playlistIndexIndicatorPausedImage { -webkit-mask-image: url(assets/img/equalizer-paused.png); mask-image: url(assets/img/equalizer-paused.png); }
+
+.lyricsLine { font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.875rem); line-height: 1.3; min-height: 0; margin: 0.28em 0; padding: 0.15em 0.5em; border-radius: var(--chf-r-8); transition: opacity 0.4s; }
+.pastLyric { opacity: 0.6; } .futureLyric { opacity: 0.5; }
+.dynamicLyric:hover { opacity: 1; background: var(--chf-hover); }

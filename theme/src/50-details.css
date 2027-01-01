@@ -1,0 +1,285 @@
+/* ══ 12. DETAILS PAGES ════════════════════════════════════════════════════
+   Three layouts, chosen by what the page shows:
+   films, episodes and clips are a WATCH PAGE: the picture where the player sits, the title below, suggestions at the side;
+   shows, people and artists are a CHANNEL: banner, round picture, rows below;
+   seasons, albums, collections and the rest are a PLAYLIST: a panel at the side and the list next to it */
+
+/* ── What they share ── */
+/* Calm loading: everything stays hidden until the title is there */
+#itemDetailPage:not(:has(.nameContainer > *)) :is(.detailPageWrapperContainer, .detailPageWrapperContainer *, .detailLogo) { visibility: hidden !important; }
+.backdropImage:not(.displayingBackdropImage) { visibility: hidden; }   /* the backdrop of the page before */
+#itemDetailPage .detailLogo { display: none !important; }
+#itemDetailPage .infoWrapper { width: auto !important; padding: 0 !important; margin: 0 !important; }
+#itemDetailPage .nameContainer > * { margin: 0 !important; padding: 0 !important; width: auto !important; }
+#itemDetailPage .infoText { text-shadow: none; color: var(--chf-text); white-space: normal; }
+#itemDetailPage .nameContainer :is(.itemName, .parentName), #itemDetailPage .nameContainer :is(.itemName, .parentName) * { color: var(--chf-text) !important; }
+.itemMiscInfo { gap: 4px 8px; flex-wrap: wrap; align-items: center; color: var(--chf-dim); font-size: 0.875rem; line-height: 1.25rem; }
+#itemDetailPage .itemMiscInfo { margin: 0 !important; }
+#itemDetailPage .itemMiscInfo.hide { display: none !important; }
+.mediaInfoItem { margin: 0 !important; }
+.mediaInfoItem:empty { display: none; }
+.starIcon { color: var(--chf-star) !important; }
+.mediaInfoOfficialRating { border-radius: 2px !important; border: 0 !important; padding: 0 5px !important; background: var(--chf-tonal-hover) !important; color: var(--chf-text) !important; font-weight: 500; font-size: 0.75rem; }
+.mediaInfoCriticRating { background-size: 1.1em !important; }
+
+/* Actions: one strong pill, the others quiet. Watched and favourite share one, like thumbs up and down */
+#itemDetailPage .mainDetailButtons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 !important; padding: 0 !important; font-size: 1rem; }
+#itemDetailPage .mainDetailButtons .detailButton { height: 40px; min-width: 40px; width: 40px; padding: 0 !important; margin: 0 !important; border: 0; border-radius: 20px !important; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; background: var(--chf-tonal); color: var(--chf-text); font-weight: 500; font-size: 0.875rem; white-space: nowrap; transition: background var(--chf-fast); }
+#itemDetailPage .mainDetailButtons .detailButton.hide { display: none !important; }
+#itemDetailPage .detailButton-icon { font-size: 1.5rem; color: inherit; }
+#itemDetailPage .mainDetailButtons > :is(.btnPlay, .btnReplay, .btnPlayTrailer, .btnDownload, .btnShuffle, .btnInstantMix) { width: auto; padding: 0 16px 0 12px !important; }
+#itemDetailPage .mainDetailButtons > :is(.btnPlay, .btnReplay, .btnPlayTrailer, .btnDownload, .btnShuffle, .btnInstantMix)::after { content: attr(title); }
+#itemDetailPage .mainDetailButtons > .btnPlay { background: var(--chf-main); color: var(--chf-on-main); }
+#itemDetailPage .mainDetailButtons > .btnPlaystate:not(.hide):has(+ .btnUserRating:not(.hide)) { width: 54px; border-radius: 20px 0 0 20px !important; }
+#itemDetailPage .mainDetailButtons > .btnPlaystate:not(.hide) + .btnUserRating { position: relative; width: 54px; margin-inline-start: -8px !important; border-radius: 0 20px 20px 0 !important; }
+#itemDetailPage .mainDetailButtons > .btnPlaystate:not(.hide) + .btnUserRating::before { content: ""; position: absolute; inset-block: 8px; inset-inline-start: 0; width: 1px; background: var(--chf-line); }
+:root[dir="rtl"] #itemDetailPage .mainDetailButtons > .btnPlaystate:not(.hide):has(+ .btnUserRating:not(.hide)) { border-radius: 0 20px 20px 0 !important; }
+:root[dir="rtl"] #itemDetailPage .mainDetailButtons > .btnPlaystate:not(.hide) + .btnUserRating { border-radius: 20px 0 0 20px !important; }
+#itemDetailPage .playstatebutton-icon-played { color: var(--chf-primary) !important; }
+#itemDetailPage .btnMoreCommands .more_vert::before { content: "\e5d3"; }
+@media (hover: hover) { #itemDetailPage .mainDetailButtons .detailButton:hover { background: var(--chf-tonal-hover); } #itemDetailPage .mainDetailButtons > .btnPlay:hover { background: var(--chf-main-hover); } }
+
+/* Text */
+#itemDetailPage .tagline { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--chf-text); margin: 0; }
+#itemDetailPage .overview { font-size: 0.875rem; line-height: 1.25rem; color: var(--chf-text); margin: 0; padding: 0; max-width: none; }
+#itemDetailPage .overview p { margin: 0; }
+#itemDetailPage .overview-controls { justify-content: flex-start; text-align: start; }
+#itemDetailPage .overview-controls a { color: var(--chf-text) !important; font-weight: 500; font-size: 0.875rem; text-decoration: none; }
+#itemDetailPage :is(.itemGenres, .overview-controls):empty, #itemDetailPage .overview-controls:not(:has(:not(.hide))) { display: none !important; }
+
+/* Video, audio, subtitles: chips that open a menu */
+#itemDetailPage .trackSelections { display: flex; flex-wrap: wrap; gap: 8px; max-width: none !important; margin: 0 !important; width: auto !important; }
+#itemDetailPage .trackSelections.hide { display: none !important; }
+#itemDetailPage .trackSelectionFieldContainer { display: flex; align-items: center; position: relative; margin: 0 !important; max-width: 100%; height: 32px; box-sizing: border-box; padding: 0; padding-inline-start: 12px; border-radius: var(--chf-r-8); background: var(--chf-tonal); transition: background var(--chf-fast); }
+#itemDetailPage .trackSelectionFieldContainer.hide { display: none !important; }
+#itemDetailPage .trackSelectionFieldContainer:has(.selectArrowContainer:not(.hide)):hover { background: var(--chf-tonal-hover); }
+#itemDetailPage .trackSelectionFieldContainer .selectLabel { flex: none !important; width: auto; margin: 0 !important; margin-inline-end: 6px !important; white-space: nowrap; font-size: 0.8125rem; }
+#itemDetailPage .detailTrackSelect { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 12px 0 2px !important; min-height: 32px; height: 32px; font-weight: 500; font-size: 0.8125rem; width: auto !important; max-width: 260px; text-overflow: ellipsis; }
+#itemDetailPage .trackSelectionFieldContainer:has(.selectArrowContainer) .detailTrackSelect { padding-inline-end: 32px !important; }
+#itemDetailPage .detailTrackSelect:disabled { opacity: 1; color: var(--chf-text) !important; padding-inline-end: 12px !important; }
+#itemDetailPage .trackSelectionFieldContainer .selectArrowContainer { position: absolute; inset-inline-end: 8px; top: 50%; transform: translateY(-50%); margin: 0 !important; pointer-events: none; display: flex; }
+
+/* Credits, tags, links */
+#itemDetailPage .itemDetailsGroup { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; font-size: 0.875rem; line-height: 1.25rem; }
+#itemDetailPage .itemDetailsGroup > div:empty, #itemDetailPage .itemDetailsGroup:not(:has(.detailsGroupItem)) { display: none; }
+#itemDetailPage .detailsGroupItem { display: flex; gap: 16px; margin: 0; max-width: none; width: auto; padding: 0; }
+#itemDetailPage .detailsGroupItem .label { flex: 0 0 88px; color: var(--chf-dim); font-size: inherit; line-height: inherit; margin: 0; }
+#itemDetailPage .detailsGroupItem .label + * { flex: 1; min-width: 0; }
+#itemDetailPage .detailsGroupItem a { color: var(--chf-text) !important; font-weight: 400; text-decoration: none; font-size: inherit; }
+#itemDetailPage .detailsGroupItem a:hover { text-decoration: underline; }
+#itemDetailPage :is(.itemTags, .itemExternalLinks) { margin: 0 !important; font-size: 0 !important; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+#itemDetailPage :is(.itemTags, .itemExternalLinks).hide { display: none !important; }
+#itemDetailPage :is(.itemTags, .itemExternalLinks) a { padding: 0 !important; margin: 0 !important; font-size: 0.875rem !important; line-height: 1.25rem; font-weight: 400; color: var(--chf-primary) !important; text-decoration: none !important; }
+#itemDetailPage :is(.itemTags, .itemExternalLinks) a:hover { text-decoration: underline !important; }
+#itemDetailPage .itemExternalLinks .seerr-link img { margin: 0 !important; }
+#itemDetailPage .detailVerticalSection { margin: 0; }
+#itemDetailPage .detailVerticalSection.hide { display: none !important; }
+
+/* A person or a collection without a picture */
+#itemDetailPage .detailImageContainer .cardImageContainer[data-src=""] { background: var(--chf-s1) !important; &::before { content: "\e7fd"; position: absolute; inset: 0; display: grid; place-items: center; font: 5rem/1 "Channelfin Icons"; font-variation-settings: "FILL" 1; color: var(--chf-dim); } }
+#itemDetailPage:has(.collectionItems > *) .detailImageContainer .cardImageContainer[data-src=""]::before { content: "\e04a"; }
+
+/* ── Desktop and TV ── */
+:root:not(.layout-mobile) #itemDetailPage {
+    & .itemBackdrop { display: none !important; }
+    & .detailPageWrapperContainer { background: none !important; border: 0; margin: 0; position: relative; }
+    & :is(.detailPagePrimaryContainer, .detailPagePrimaryContent, .detailSection, .detailSectionContent) { background: none !important; padding: 0 !important; margin: 0 !important; }
+    & .detailImageContainer.hide-mobile { position: static !important; width: auto !important; margin: 0 !important; }
+    & .detailImageContainer .card { float: none; max-height: none; filter: none; position: relative !important; inset: auto !important; width: 100% !important; max-width: none !important; margin: 0 !important; transform: none !important; }
+    & .detailImageContainer .cardBox { margin: 0 !important; &::before { display: none; } }
+}
+
+:root:not(.layout-mobile) #itemDetailPage .emby-scroller.no-padding:not(.scrollX) { overflow-x: clip; }
+
+/* ── WATCH PAGE ── */
+:root:not(.layout-mobile) {
+    --chf-w-aside: 402px;
+    --chf-w-room: calc(100vw - var(--chf-guide) - 15px);
+    --chf-w-main: min(var(--chf-w-room) - var(--chf-w-aside) - 72px, 1280px, max(560px, (100vh - 210px) * 16 / 9));
+    --chf-w-left: max(24px, (var(--chf-w-room) - var(--chf-w-main) - var(--chf-w-aside) - 24px) / 2);
+    --chf-w-height: calc(var(--chf-w-main) * 9 / 16);
+}
+@media (max-width: 1060px) { :root:not(.layout-mobile) { --chf-w-main: calc(var(--chf-w-room) - 48px); --chf-w-left: 24px; --chf-w-height: min(var(--chf-w-main) * 9 / 16, 100vh - 200px); } }
+:root:not(.layout-mobile) #itemDetailPage:has(@@WATCH@@) {
+    & .detailPageWrapperContainer {
+        display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--chf-w-aside) + 24px); grid-template-rows: var(--chf-w-height) repeat(48, auto) 1fr; align-items: start;
+        margin-inline-start: var(--chf-w-left); width: calc(var(--chf-w-main) + var(--chf-w-aside) + 24px); padding: 24px 0 64px; box-sizing: border-box;
+    }
+    & :is(.detailPagePrimaryContainer, .detailRibbon, .infoWrapper, .nameContainer, .detailPagePrimaryContent, .detailSection, .detailSectionContent, .detailPageSecondaryContainer) { display: contents !important; }
+    & .detailPageWrapperContainer :is(.nameContainer > *, .itemMiscInfo, .mainDetailButtons, .tagline, .overview, .overview-controls, .trackSelections, .recordingFields, #seriesAirTime, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup, .detailVerticalSection, .programGuideSection, .collectionItems) { grid-column: 1 / 3; min-width: 0; }
+
+    /* the picture, 16:9 */
+    & .detailImageContainer.hide-mobile { grid-area: 1 / 1 / 2 / 3; height: 100%; min-width: 0; border-radius: var(--chf-r-12); overflow: hidden; position: relative !important; background: #000; }
+    & .detailImageContainer.hide-mobile :is(.card, .cardBox, .cardScalable) { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; border-radius: inherit; background: none; }
+    & .detailImageContainer .cardPadder { display: none; }
+    & .detailImageContainer .blurhash-canvas { display: block !important; opacity: 1 !important; visibility: visible !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; filter: brightness(0.6); }
+    & .detailImageContainer .cardImageContainer { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; border-radius: 0 !important; }
+    & .detailImageContainer .backdropCard .cardImageContainer { background-size: cover !important; }
+
+    /* a click on the picture plays, like in a player */
+    & .mainDetailButtons > .btnPlay { position: static; overflow: visible; }
+    & .mainDetailButtons > .btnPlay::before { content: "\e037"; position: absolute; z-index: 2; inset-inline-start: 0; top: 24px; width: var(--chf-w-main); height: var(--chf-w-height); display: grid; place-items: center; border-radius: var(--chf-r-12); font: 2.75rem/1 "Channelfin Icons"; font-variation-settings: "FILL" 1; color: #fff; background: radial-gradient(circle, rgb(0 0 0 / 0.6) 36px, transparent 37px); cursor: pointer; }
+    & .mainDetailButtons > .btnPlay .detailButton-content { display: flex; }
+
+    /* title, channel, actions */
+    & .nameContainer > * { grid-row: 2; font: 700 1.25rem/1.75rem var(--chf-font) !important; margin: 12px 0 0 !important; }
+    & .nameContainer > .parentName { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 12px; margin: 12px 24px 0 0 !important; min-height: 40px; max-width: 300px; font: 500 1rem/1.25rem var(--chf-font) !important; }
+    & .nameContainer > .parentName:first-of-type::before { content: "\e333"; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 22px/1 "Channelfin Icons"; font-variation-settings: "FILL" 1; color: #fff; background: linear-gradient(135deg, var(--chf-red), var(--chf-red-2)); }
+    & .mainDetailButtons { grid-row: 3; margin: 12px 0 0 !important; }
+    & .nameContainer:has(> .parentName) ~ .mainDetailButtons, & .infoWrapper:has(.parentName) ~ .mainDetailButtons { grid-column: 2; justify-content: flex-end; }
+
+    /* the description box */
+    & .detailSectionContent::before { content: ""; grid-area: 4 / 1 / 15 / 3; align-self: stretch; margin-top: 12px; border-radius: var(--chf-r-12); background: var(--chf-tonal); }
+    & :is(.itemMiscInfo, .tagline, .overview, .overview-controls, #seriesAirTime, .recordingFields, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup) { position: relative; padding-inline: 12px !important; }
+    & .itemMiscInfo-primary { grid-row: 5; padding-top: 24px !important; color: var(--chf-text); font-weight: 500; }
+    & .itemMiscInfo-secondary { grid-row: 6; }
+    & .tagline { grid-row: 7; padding-top: 4px; } & .overview { grid-row: 8; padding-top: 2px; } & .overview-controls { grid-row: 9; }
+    & #seriesAirTime, & .recordingFields { grid-row: 10; }
+    & .itemDetailsGroup { grid-row: 11; padding-top: 16px; } & .itemTags { grid-row: 12; padding-top: 12px; } & .itemExternalLinks { grid-row: 13; padding-top: 12px; }
+    & .itemGenres, & .seriesRecordingEditor { grid-row: 14; }
+    & .detailSectionContent::after { content: ""; grid-area: 14 / 1 / 15 / 3; height: 12px; }
+    & .trackSelections { grid-row: 15; margin-top: 12px !important; }
+
+    /* rows below */
+    & .detailVerticalSection { margin-top: 24px; }
+    & .detailVerticalSection .emby-scroller.no-padding { margin-inline: -12px !important; padding-inline: 12px !important; }
+    & .detailVerticalSection > .emby-scrollbuttons { padding: 0 !important; }
+    & #castContent > .card, & #guestCastContent > .card { width: clamp(112px, var(--chf-w-main) / 7, 150px); }
+    & .detailVerticalSection .overflowBackdropCard { width: calc(var(--chf-w-main) / 3); }
+}
+/* Suggestions at the side: small picture, title next to it */
+:root:not(.layout-mobile) #itemDetailPage:has(@@WATCH@@) :is(.moreFromSeasonSection, #similarCollapsible:not(.moreFromSeasonSection:not(.hide) ~ *)) {
+    grid-column: 3; grid-row: 1 / -1; margin: 0; padding-inline-start: 24px; width: var(--chf-w-aside); min-width: 0; align-self: start;
+    & > .emby-scrollbuttons { display: none; }
+    & > .sectionTitle { font-size: 1rem; line-height: 1.5rem; margin: 0 0 8px; }
+    & .emby-scroller.no-padding { overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+    & .scrollSlider { display: flex !important; flex-direction: column; gap: 8px; white-space: normal !important; transform: none !important; width: auto !important; }
+    & .card { width: 100% !important; }
+    & .cardBox { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; margin: 0 !important; &::before { inset: -4px; border-radius: 14px; } }
+    & .cardScalable { grid-row: 1 / 4; aspect-ratio: 16 / 9; overflow: visible; }
+    & .cardPadder { padding: 0 !important; height: 100%; }
+    & .blurhash-canvas { display: block !important; opacity: 1 !important; visibility: visible !important; filter: brightness(0.6); }
+    & .cardImageContainer { background-size: contain !important; background-position: center !important; }
+    & :is(.backdropCard, .overflowBackdropCard) .cardImageContainer { background-size: cover !important; }
+    & .cardText { grid-column: 2; }
+    & .cardText-first { margin-top: 0; font-size: 0.875rem; line-height: 1.25rem; padding-inline-end: 24px !important; }
+    & .cardText-secondary, & .cardText-secondary a { font-size: 0.75rem; line-height: 1.125rem; }
+    & .card .cardScalable::before { display: none; }
+    & .cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :last-child:has(.more_vert, [data-testid="MoreVertIcon"]) { top: -6px; inset-inline-end: calc(-1 * (var(--chf-w-aside) - 200px) - 6px); }
+    & .cardOverlayFab-primary { width: 40px !important; height: 40px !important; margin: -20px 0 0 -20px !important; & .cardOverlayButtonIcon { font-size: 1.5rem !important; } }
+}
+@media (max-width: 1060px) {
+    :root:not(.layout-mobile) #itemDetailPage:has(@@WATCH@@) {
+        & .detailPageWrapperContainer { width: var(--chf-w-main); grid-template-columns: auto minmax(0, 1fr) 0; }
+        & :is(.moreFromSeasonSection, #similarCollapsible).moreFromSeasonSection, & #similarCollapsible#similarCollapsible { grid-column: 1 / 3; grid-row: auto; padding: 0; width: auto; margin-top: 24px; --chf-w-aside: var(--chf-w-main); }
+    }
+}
+
+/* With a backdrop the picture is that. The layer lies behind the page and scrolls with it */
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide)) { & .backgroundContainer.withBackdrop { background: none !important; } & .backdropContainer { display: none; } }
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide) @@WATCH@@) .backdropContainer:has(.displayingBackdropImage) {
+    display: block; position: absolute; contain: none; top: calc(var(--chf-bar) + var(--chf-safe, 0px) + 24px); bottom: auto; left: calc(var(--chf-guide) + var(--chf-w-left)); right: auto; width: var(--chf-w-main); height: var(--chf-w-height);
+}
+:root[dir="rtl"]:not(.layout-mobile) body:has(#itemDetailPage:not(.hide) @@WATCH@@) .backdropContainer:has(.displayingBackdropImage) { left: auto; right: calc(var(--chf-guide) + var(--chf-w-left)); }
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide)) .backdropImage { background-size: 0 0 !important; contain: none; &::before, &::after { content: ""; position: absolute; inset: 0; background-image: inherit; background-size: cover; background-position: center 30%; border-radius: var(--chf-r-12); } }
+/* its light spreads into the page */
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide)) .backdropImage::before { inset: -40px -60px; filter: blur(70px) saturate(1.3); opacity: calc(0.38 * var(--chf-glow, 1)); border-radius: 50%; }
+/* an episode has a still of its own, that wins. A film shows its backdrop */
+:root:not(.layout-mobile):has(.backdropContainer .displayingBackdropImage) #itemDetailPage:has(@@WATCH@@):not(:has(.detailImageContainer.hide-mobile .backdropCard)) .detailImageContainer.hide-mobile { background: none; & > .card { display: none !important; } }
+
+/* ── CHANNEL ── */
+:root:not(.layout-mobile) { --chf-c-room: min(1284px, 100vw - var(--chf-guide) - 15px - 48px); --chf-c-left: calc((100vw - var(--chf-guide) - 15px - var(--chf-c-room)) / 2); --chf-c-banner: calc(var(--chf-c-room) / 6.2); }
+:root:not(.layout-mobile) #itemDetailPage:has(@@CHANNEL@@) {
+    & .detailPageWrapperContainer { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 24px; align-items: start; margin-inline-start: var(--chf-c-left); width: var(--chf-c-room); padding: 24px 0 64px; }
+    & :is(.detailPagePrimaryContainer, .detailRibbon, .infoWrapper, .detailPagePrimaryContent, .detailSection, .detailSectionContent, .detailPageSecondaryContainer) { display: contents !important; }
+    & .detailPageWrapperContainer :is(.nameContainer, .itemMiscInfo, .mainDetailButtons, .tagline, .overview, .overview-controls, .trackSelections, .recordingFields, #seriesAirTime, #itemBirthday, #itemBirthLocation, #itemDeathDate, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup) { grid-column: 2; min-width: 0; margin: 0 !important; }
+    & :is(.detailVerticalSection, .programGuideSection, .collectionItems) { grid-column: 1 / -1; min-width: 0; }
+    & .detailImageContainer.hide-mobile { grid-column: 1; grid-row: 1 / span 21; width: 160px !important; height: 160px; border-radius: 50%; overflow: hidden; position: relative !important; }
+    & .detailImageContainer.hide-mobile :is(.card, .cardBox, .cardScalable) { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; border-radius: inherit; }
+    & .detailImageContainer .cardPadder { display: none; }
+    & .detailImageContainer .cardImageContainer { background-size: cover !important; background-position: center 15% !important; }
+    & .nameContainer { grid-row: 2; }
+    & .nameContainer > * { font: 700 2.25rem/2.875rem var(--chf-font) !important; }
+    & .itemMiscInfo-primary { grid-row: 3; } & .itemMiscInfo-secondary { grid-row: 4; }
+    & :is(#itemBirthday, #itemBirthLocation, #itemDeathDate) { color: var(--chf-dim); font-size: 0.875rem; line-height: 1.25rem; } & #itemBirthday { grid-row: 5; } & #itemBirthLocation { grid-row: 6; } & #itemDeathDate { grid-row: 7; }
+    & .tagline { grid-row: 8; margin-top: 8px !important; } & .overview { grid-row: 9; margin-top: 6px !important; max-width: 90ch; color: var(--chf-dim); } & .overview-controls { grid-row: 10; }
+    & #seriesAirTime { grid-row: 11; } & .recordingFields { grid-row: 12; } & .seriesRecordingEditor { grid-row: 13; }
+    & .itemDetailsGroup { grid-row: 14; flex-direction: row; flex-wrap: wrap; gap: 2px 20px; margin-top: 8px !important; & .detailsGroupItem { gap: 6px; } & .label { flex: none; } }
+    & .itemTags { grid-row: 15; margin-top: 6px !important; } & .itemExternalLinks { grid-row: 16; margin-top: 6px !important; } & .trackSelections { grid-row: 17; }
+    & .mainDetailButtons { grid-row: 18; margin-top: 14px !important; }
+    /* the line below the head, where the tabs are on a video site */
+    & .detailPagePrimaryContent::before { content: ""; grid-column: 1 / -1; grid-row: 22; height: 1px; margin-top: 24px; background: var(--chf-line); }
+    & .detailVerticalSection { margin-top: 24px; }
+    & .emby-scroller.no-padding { margin-inline: -12px !important; padding-inline: 12px !important; }
+    & .emby-scrollbuttons { padding: 0 !important; }
+    & .detailVerticalSection > .sectionTitle { margin-bottom: 4px; }
+    --chf-room: var(--chf-c-room);
+    & .scrollSlider > .overflowPortraitCard { width: calc(var(--chf-c-room) / 6); } & .scrollSlider > .overflowSquareCard { width: calc(var(--chf-c-room) / 6); } & .scrollSlider > .overflowBackdropCard { width: calc(var(--chf-c-room) / 3); } & .scrollSlider > .personCard { width: calc(var(--chf-c-room) / 8); }
+}
+:root:not(.layout-mobile):has(.backdropContainer .displayingBackdropImage) #itemDetailPage:has(.btnPlaystate[data-type="Series"]) .detailPageWrapperContainer { padding-top: calc(var(--chf-c-banner) + 48px); }
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide) .btnPlaystate[data-type="Series"]) .backdropContainer:has(.displayingBackdropImage) { --chf-glow: 0; display: block; position: absolute; contain: none; top: calc(var(--chf-bar) + var(--chf-safe, 0px) + 24px); bottom: auto; left: calc(var(--chf-guide) + var(--chf-c-left)); right: auto; width: var(--chf-c-room); height: var(--chf-c-banner); }
+:root[dir="rtl"]:not(.layout-mobile) body:has(#itemDetailPage:not(.hide) .btnPlaystate[data-type="Series"]) .backdropContainer:has(.displayingBackdropImage) { left: auto; right: calc(var(--chf-guide) + var(--chf-c-left)); }
+
+/* ── PLAYLIST ── */
+:root:not(.layout-mobile) #itemDetailPage:not(:has(@@WATCH@@, @@CHANNEL@@)) {
+    & .detailPageWrapperContainer { padding: 24px var(--chf-side) 64px; }
+    & .detailPagePrimaryContainer { display: grid !important; grid-template-columns: 360px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    & .detailImageContainer.hide-mobile { display: none !important; }
+    /* the panel */
+    & .detailRibbon { color-scheme: dark; position: sticky; top: calc(var(--chf-bar) + var(--chf-safe, 0px) + 24px); display: flex !important; flex-direction: column; align-items: stretch; align-content: normal; gap: 16px; height: auto !important; max-height: calc(100vh - 104px); min-height: min(560px, 100vh - 104px); box-sizing: border-box; margin: 0 !important; padding: 24px !important; border-radius: var(--chf-r-16); overflow: hidden auto; scrollbar-width: none; background: linear-gradient(180deg, #4a4a4a, #1c1c1c) !important; color: #f1f1f1; isolation: isolate; contain: paint; }
+    & .detailRibbon .infoWrapper { display: block; flex: none; }
+    & .detailRibbon .detailImageContainer { display: block !important; position: static !important; width: 100% !important; margin: 0 0 20px !important; }
+    & .detailRibbon .card { contain: none !important; z-index: 0 !important; max-height: none; filter: none; }
+    & .detailRibbon .card.portraitCard { width: 62% !important; margin-inline: auto !important; }
+    & .detailRibbon .cardScalable { background: none; }
+    & .detailRibbon .cardImageContainer:not([data-src=""]) { overflow: visible; background-size: 0 0 !important; contain: none; &::before, &::after { content: ""; position: absolute; background-image: inherit; background-size: cover; background-position: center; } &::after { inset: 0; border-radius: var(--chf-r-8); box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); } &::before { z-index: -1; inset: -160px -260px; filter: blur(60px) saturate(1.25) brightness(0.8); } }
+    & .detailRibbon::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgb(15 15 15 / 0.25), rgb(15 15 15 / 0.55) 60%, rgb(15 15 15 / 0.8)); }
+    & .detailRibbon :is(.nameContainer, .itemMiscInfo, .mainDetailButtons) { position: relative; z-index: 1; }
+    & .nameContainer { display: flex; flex-direction: column; gap: 6px; }
+    & .nameContainer > * { order: 1; font: 700 1.75rem/2.25rem var(--chf-font) !important; overflow-wrap: anywhere; }
+    & .nameContainer > .parentName { order: 2; font: 500 0.9375rem/1.375rem var(--chf-font) !important; }
+    & .itemMiscInfo { margin-top: 10px !important; color: rgb(255 255 255 / 0.75); }
+    & .mainDetailButtons > .btnPlay { flex: 1 0 calc(50% - 8px); }
+    & .mainDetailButtons > .btnShuffle { flex: 1 0 calc(50% - 8px); }
+    & .mainDetailButtons > .btnPlaystate + .btnUserRating.btnUserRating.btnUserRating, & .mainDetailButtons > .btnPlaystate.btnPlaystate.btnPlaystate.btnPlaystate { width: 40px; margin: 0 !important; border-radius: 50% !important; &::before { display: none; } }   /* in a narrow panel they would be torn apart */
+    /* the list */
+    & .detailPagePrimaryContent { grid-column: 2; min-width: 0; }
+    & .detailSection { display: flex; flex-direction: column; gap: 14px; }
+    & .detailSection > *:not(.hide):has(*) { min-width: 0; }
+    & .detailSectionContent { display: flex; flex-direction: column; gap: 8px; max-width: 90ch; &:not(:has(:not(:empty, .hide, .hide *))) { display: none; } }
+    & .detailPageSecondaryContainer { padding: 8px 0 0 !important; margin-inline-start: 384px; background: none; }
+    & .detailPageSecondaryContainer .emby-scroller.no-padding { margin-inline: -12px !important; padding-inline: 12px !important; }
+    & .detailPageSecondaryContainer .emby-scrollbuttons { padding-inline: 0 !important; }
+    & .detailVerticalSection { margin-top: 8px; }
+    & .detailPageSecondaryContainer .scrollSlider > .card:is(.overflowPortraitCard, .overflowSquareCard) { width: clamp(140px, 13vw, 190px); }
+}
+@media (max-width: 1060px) {
+    :root:not(.layout-mobile) #itemDetailPage:not(:has(@@WATCH@@, @@CHANNEL@@)) {
+        & .detailPagePrimaryContainer { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+        & .detailPagePrimaryContent { grid-column: 1; }
+        & .detailRibbon .cardImageContainer:not([data-src=""])::before { inset: -200px -900px; }
+        & .detailRibbon { position: relative; top: 0; min-height: 0; max-height: none; display: grid !important; }
+        & .detailRibbon .infoWrapper { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 24px; grid-template-rows: repeat(5, auto) 1fr; }
+        & .detailRibbon .detailImageContainer { grid-row: 1 / span 6; margin: 0 !important; } & .detailRibbon .infoWrapper > :not(.detailImageContainer) { grid-column: 2; }
+        & .mainDetailButtons > :is(.btnPlay, .btnShuffle) { flex: 0 0 auto !important; }
+        & .detailPageSecondaryContainer { margin-inline-start: 0; }
+    }
+}
+
+/* Lists of episodes and songs: number, picture, title */
+#itemDetailPage .vertical-list { counter-reset: n; }
+#itemDetailPage #childrenContent .listItem { counter-increment: n; align-items: center; }
+#itemDetailPage .listItem:has(.listItemImage-large) { padding: 8px; }
+#itemDetailPage .listItem-content { padding: 0; align-items: flex-start; }
+#itemDetailPage .listItem:has(.listItemImage-large) .listItemBody { padding: 0 16px; align-self: flex-start; }
+#itemDetailPage .listItem:has(.listItemImage-large) .listItemBody > .listItemBodyText:first-child { font-size: 1rem; line-height: 1.375rem; white-space: normal; }
+#itemDetailPage .listItem-overview { line-height: 1.25rem; margin-top: 2px; }
+:root:not(.layout-mobile) #itemDetailPage .listItem .listItemImage-large { width: clamp(168px, 15vw, 246px) !important; height: auto !important; aspect-ratio: 16 / 9; flex: none; margin: 0 !important; }
+:root:not(.layout-mobile) #itemDetailPage #childrenContent .listItem-largeImage .listItem-content::before { content: counter(n); flex: 0 0 32px; align-self: center; text-align: center; color: var(--chf-dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; margin-inline-start: -8px; }
+#itemDetailPage .listItemImageButton { font-size: 0.85rem; width: 48px; height: 48px; display: grid; place-items: center; padding: 0 !important; margin: 0 !important; }
+@media (hover: hover) and (pointer: fine) {
+    #itemDetailPage .listItem-largeImage :is(.listItemImageButton, .listViewUserDataButtons button:not(:last-child)) { opacity: 0; transition: opacity 0.25s ease, background var(--chf-fast); }
+    #itemDetailPage .listItem-largeImage:is(:hover, :focus-within) :is(.listItemImageButton, .listViewUserDataButtons button) { opacity: 1; }
+    #itemDetailPage .listItem-largeImage .listViewUserDataButtons button:has(.playstatebutton-icon-played, .ratingbutton-icon-withrating) { opacity: 1; }
+}
+#itemDetailPage .listItem .indicators { inset: auto 8px 8px auto; position: absolute; }

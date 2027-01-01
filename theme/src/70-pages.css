@@ -1,0 +1,80 @@
+/* ══ 15. LIVE TV ══════════════════════════════════════════════════════════ */
+.tvGuideHeader { background: none !important; }
+.guide-channelTimeslotHeader, .timeslotHeader, .channelsContainer { background: none !important; border: 0 !important; }
+.guide-headerTimeslots, .guideHeaderDateSelection { border: 0 !important; }
+.timeslotHeader { color: var(--chf-dim); font-weight: 500; font-variant-numeric: tabular-nums; }
+.guide-date-tab-button { line-height: 1.25; }
+.guideDateTabs { text-align: center; }
+.guide-channelHeaderCell, .programCell { border: 0 !important; background-clip: padding-box !important; }
+.guide-channelHeaderCell { background: var(--chf-s1) !important; border-radius: var(--chf-r-8) !important; margin: 0 4px 4px 0 !important; font-weight: 500; height: 62px !important; }
+.channelPrograms { border: 0 !important; height: 62px !important; margin: 0 0 4px !important; contain: none; }
+.programCell { top: 0 !important; bottom: 0 !important; background: var(--chf-tonal) padding-box !important; border-radius: var(--chf-r-8) !important; border-right: 4px solid transparent !important; transition: background var(--chf-fast); font-weight: 500; color: var(--chf-text); }
+.programCell-active { background: var(--chf-tonal-hover) padding-box !important; box-shadow: inset 3px 0 0 var(--chf-red); }
+.guideProgramName { padding-left: 14px !important; }
+.guideProgramSecondaryInfo { padding-left: 14px; color: var(--chf-dim); }
+@media (hover: hover) { .programCell:hover, .guide-channelHeaderCell:hover { background: var(--chf-s3) padding-box !important; } }
+.programCell:focus, .guide-channelHeaderCell:focus { background: var(--chf-main) padding-box !important; color: var(--chf-on-main) !important; }
+.guide-currentTimeIndicatorDot { background: var(--chf-red) !important; }
+.liveTvProgram, .newTvProgram, .premiereTvProgram, .mediaInfoProgramAttribute { border-radius: 2px !important; padding: 1px 6px !important; font-weight: 500; }
+.liveTvProgram { background: #cc0029 !important; color: #fff; }
+.homeLibraryButton { border-radius: var(--chf-r-pill); }
+
+/* ══ 16. SEARCH ═══════════════════════════════════════════════════════════
+   The field sits in the top bar, exactly where the button to it was */
+.searchFieldsInner { position: relative; align-items: center; max-width: none !important; width: 100% !important; margin: 0 !important; }
+.searchFieldsInner .inputContainer { margin: 0; display: flex; }
+.searchFields .emby-input { background: light-dark(#fff, #121212) !important; border: 1px solid light-dark(#ccc, #303030) !important; border-radius: 20px !important; height: 40px; min-height: 40px; padding: 0 !important; padding-inline: 16px 76px !important; font-size: 1rem; }
+.searchFields .emby-input:focus { border-color: var(--chf-primary) !important; }
+.searchFields .searchfields-icon { position: absolute; z-index: 1; inset-inline-end: 1px; top: 1px; width: 64px; height: 38px; display: grid !important; place-items: center; box-sizing: border-box; color: var(--chf-text); font-size: 1.5rem; margin: 0 !important; padding: 0 !important; pointer-events: none; background: light-dark(#f8f8f8, #222); border-inline-start: 1px solid light-dark(#d3d3d3, #303030); border-start-end-radius: 20px; border-end-end-radius: 20px; }
+.searchFields .inputLabel { position: absolute; }
+:root:not(.layout-mobile):has(.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root) .searchFields { position: fixed; z-index: 1101; top: 8px; left: 50%; translate: -50% 0; width: min(640px, 100vw - 440px); padding: 0 !important; margin: 0; }
+.searchSuggestions .button-link, .searchSuggestionsList a { display: inline-flex !important; align-items: center; height: 32px; box-sizing: border-box; background: var(--chf-tonal); color: var(--chf-text) !important; border-radius: var(--chf-r-8); padding: 0 12px !important; margin: 4px !important; font-weight: 500; font-size: 0.875rem; }
+.searchSuggestionsList > div, .searchSuggestions .itemsContainer > div { display: inline-block; }
+.searchSuggestions .button-link:hover, .searchSuggestionsList a:hover { background: var(--chf-tonal-hover); text-decoration: none; }
+
+/* ══ 17. SETTINGS ═════════════════════════════════════════════════════════ */
+#myPreferencesMenuPage .readOnlyContent, .userPreferencesPage .readOnlyContent { max-width: 840px; }
+#myPreferencesMenuPage .verticalSection { margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--chf-line); }
+#myPreferencesMenuPage .verticalSection:last-child { border: 0; }
+#myPreferencesMenuPage .verticalSection > .sectionTitle { margin: 0 0 8px 12px; font-size: 1rem; line-height: 1.375rem; font-weight: 500; }
+#myPreferencesMenuPage .verticalSection > :is(a, .ab-native-nav-row) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: var(--chf-r-12); background: none; }
+#myPreferencesMenuPage .verticalSection > a.hide { display: none !important; }
+#myPreferencesMenuPage .listItem { margin: 0; min-height: 48px; box-sizing: border-box; padding: 4px 12px !important; background: none !important; }
+#myPreferencesMenuPage .listItemIcon { width: 24px !important; height: 24px !important; display: grid; place-items: center; background: none; color: var(--chf-text); font-size: 1.5rem; margin: 0 20px 0 0 !important; padding: 0 !important; flex: none; }
+:root[dir="rtl"] #myPreferencesMenuPage .listItemIcon { margin: 0 0 0 20px !important; }
+#myPreferencesMenuPage .listItemBodyText { font-weight: 400 !important; font-size: 0.9375rem !important; }
+#myPreferencesMenuPage .verticalSection > :is(a, .ab-native-nav-row)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--chf-hover); opacity: 0; transition: opacity var(--chf-hover-time) ease; pointer-events: none; }
+#myPreferencesMenuPage .verticalSection > :is(a, .ab-native-nav-row) { position: relative; }
+@media (hover: hover) and (pointer: fine) { #myPreferencesMenuPage .verticalSection > :is(a, .ab-native-nav-row):hover { background: none !important; &::before { opacity: 1; } } }
+.button-submit.block { min-height: 44px; font-size: 0.9375rem; }
+.userImage, #image.userImage, .imagePlaceHolder { border-radius: 50% !important; overflow: hidden; }
+.viewEdit, .homeScreenSectionsList .listItem { background: var(--chf-tonal); border-radius: var(--chf-r-12); margin-bottom: 4px; }
+#userProfilePage .readOnlyContent { width: min(840px, 100%) !important; margin: 8px auto 24px !important; align-items: center; gap: 24px; }
+#userProfilePage .imagePlaceHolder { width: 120px !important; height: 120px !important; flex: none; background: var(--chf-s1); } #userProfilePage .imagePlaceHolder > * { width: 100% !important; height: 100% !important; }
+#userProfilePage .updatePasswordForm { width: min(840px, 100%) !important; margin: 0 auto 28px !important; }
+#userProfilePage .username { font: 700 2.25rem/2.875rem var(--chf-font); text-align: start; }
+
+/* ══ 18. SIGN-IN ══════════════════════════════════════════════════════════
+   Who is watching? Round pictures in the middle of an empty page */
+body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop { background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.55)) !important; }
+body:has(#loginPage:not(.hide)) .MuiAppBar-root { visibility: hidden; }
+#loginPage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; min-height: calc(100vh - 80px); box-sizing: border-box; padding: 24px 16px 40px !important; }
+#loginPage.hide { display: none !important; }
+#loginPage > .padded-left { width: min(400px, 100%); margin: 0 !important; padding: 0 !important; box-sizing: border-box; }
+#loginPage > .padded-left:has(.visualLoginForm:not(.hide)) { width: min(820px, 100%); & .readOnlyContent { max-width: 340px !important; margin-top: 28px !important; } }
+:root:has(.backgroundContainer.withBackdrop) #loginPage > .padded-left { padding: 28px !important; background: color-mix(in srgb, var(--chf-bg) 92%, transparent); border-radius: var(--chf-r-16); }
+#loginPage :is(.manualLoginForm, .visualLoginForm, .readOnlyContent) { width: 100% !important; max-width: none !important; margin: 0 auto !important; }
+#loginPage :is(.sectionTitle, .visualLoginForm > h1) { text-align: center; font: 700 1.75rem/2.25rem var(--chf-font); margin: 0 0 24px !important; }
+#loginPage .manualLoginForm > .padded-left { padding: 0 !important; }
+#loginPage .emby-button.block { margin: 8px 0 0 !important; width: 100%; min-height: 44px; font-size: 0.9375rem; }
+#loginPage .loginDisclaimer { text-align: center; color: var(--chf-dim); }
+body:has(#loginPage:not(.hide)) .skinHeader .pageTitleWithLogo { visibility: hidden; }   /* the page has its own logo */
+#loginPage::before { content: ""; order: -1; flex: none; height: 44px; aspect-ratio: var(--chf-logo-ratio); background: var(--chf-logo) center / contain no-repeat; }
+:root:has(.backgroundContainer.withBackdrop) #loginPage::before { color-scheme: dark; background-image: var(--chf-logo-dark); }
+#divUsers { justify-content: center; gap: 8px; display: flex !important; flex-wrap: wrap; }
+#divUsers .card { width: 148px !important; }
+#divUsers .cardBox { margin: 8px !important; }
+#divUsers :is(.cardScalable, .cardPadder, .cardImageContainer, .cardContent) { border-radius: 50% !important; }
+#divUsers .cardPadder { padding-bottom: 100% !important; }
+#divUsers .cardBox, #divUsers .cardFooter, #divUsers .visualCardBox { background: none !important; border: 0; text-align: center; overflow: visible; }
+#divUsers .cardText { text-align: center !important; font-size: 1rem; }

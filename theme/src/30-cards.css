@@ -1,0 +1,116 @@
+/* ══ 7. CARDS ═════════════════════════════════════════════════════════════
+   Picture on top, title and menu button below. On hover a soft background comes up all around the card */
+.emby-scroller { padding-top: 12px !important; padding-bottom: 8px !important; margin-top: -4px !important; }
+:root:not(.layout-mobile, .layout-tv) .padded-left .emby-scroller.no-padding { margin-inline: calc(var(--chf-side) * -1) !important; }   /* rows inside an indented page start where their heading does */
+:root[dir="rtl"] main { overflow-x: clip; }   /* Jellyfin's rows widen the page otherwise */
+.card { position: relative; contain: layout style !important; }
+.card:hover, .card:focus-within { z-index: 3; }
+.cardBox { margin: 0 16px 20px 0 !important; position: relative; isolation: isolate; }
+:root[dir="rtl"] .cardBox { margin: 0 0 20px 16px !important; }
+.cardBox::before { content: ""; position: absolute; z-index: -1; inset: -8px; border-radius: 18px; background: var(--chf-hover); opacity: 0; pointer-events: none; transition: opacity var(--chf-hover-time) ease; }
+.visualCardBox { background: var(--chf-s1); box-shadow: none; border: 0; border-radius: var(--chf-r-card); }
+.cardScalable { position: relative; border-radius: var(--chf-r-card); background: var(--chf-s1); box-shadow: none; }
+.cardPadder, .cardContent, .cardImageContainer, .blurhash-canvas { border-radius: var(--chf-r-card) !important; }
+.cardImageContainer { overflow: hidden; box-shadow: none !important; }
+.cardPadder { background: none !important; }
+.cardBox:not(.visualCardBox) .cardPadder:not(.lazy-hidden-children) { background: var(--chf-s1); }
+.cardImageIcon, .cardPadder .cardImageIcon { color: var(--chf-dim) !important; font-size: 3.5rem; }
+.defaultCardBackground { background-color: var(--chf-s1); }
+.cardOverlayContainer { color-scheme: dark; opacity: 1 !important; background: none !important; border-radius: 0; clip-path: none !important; z-index: 2; transition: none !important; }
+.cardOverlayContainer > .cardImageContainer { background: none !important; }
+@media (hover: hover) and (pointer: fine) { .card:hover > .cardBox::before { opacity: 1; } }
+
+/* More columns on wider windows. Landscape pictures are as large as on a video site */
+:root:not(.layout-mobile, .layout-tv) { --chf-cols: 3; --chf-room: calc(100vw - var(--chf-guide) - var(--chf-side) * 2); }
+@media (max-width: 1000px) { :root:not(.layout-mobile, .layout-tv) { --chf-cols: 2; } }
+@media (min-width: 1760px) { :root:not(.layout-mobile, .layout-tv) { --chf-cols: 4; } }
+@media (min-width: 2300px) { :root:not(.layout-mobile, .layout-tv) { --chf-cols: 5; } }
+:root:not(.layout-mobile, .layout-tv) {
+    & .scrollSlider > .overflowBackdropCard { width: calc(var(--chf-room) / var(--chf-cols)); }
+    & .scrollSlider > .overflowBackdropCard:is([data-type="CollectionFolder"], [data-type="UserView"]) { width: calc(var(--chf-room) / (var(--chf-cols) + 1)); }
+    & .scrollSlider > .overflowPortraitCard { width: clamp(150px, var(--chf-room) / (var(--chf-cols) * 2), 216px); }
+    & .scrollSlider > .overflowSquareCard { width: clamp(160px, var(--chf-room) / (var(--chf-cols) * 2), 216px); }
+    & .vertical-wrap:has(> :is(.portraitCard, .squareCard, .backdropCard)) { --min: 168px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min), 1fr)); align-items: start; }
+    & .vertical-wrap:has(> .backdropCard) { --min: 290px; }
+    & .vertical-wrap > :is(.portraitCard, .squareCard, .backdropCard) { width: auto !important; min-width: 0; }
+}
+
+/* Labels */
+.cardText { position: relative; text-align: start !important; padding: 0 !important; color: var(--chf-text); font-weight: 500; font-size: 0.875rem; line-height: 1.25rem; }
+.cardText a { color: inherit !important; text-decoration: none; }
+.cardText-first { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; padding-top: 0 !important; margin-top: 10px; overflow: hidden; }
+.cardScalable:has(.cardOverlayButton-br, .MuiButtonGroup-root) ~ .cardText-first, .cardBox:has(.cardOverlayButton-br, .MuiButtonGroup-root) .cardFooter .cardText-first { padding-inline-end: 26px !important; }
+:is(.backdropCard, .overflowBackdropCard) .cardText-first { font-size: 1rem; line-height: 1.375rem; margin-top: 12px; }
+.cardText-secondary, .cardText-secondary a { color: var(--chf-dim) !important; font-weight: 400; font-size: 0.875rem; line-height: 1.25rem; }
+:is(.portraitCard, .overflowPortraitCard, .squareCard, .overflowSquareCard) :is(.cardText-secondary, .cardText-secondary a) { font-size: 0.8125rem; line-height: 1.125rem; }
+@media (hover: hover) { .cardText-secondary a:hover { color: var(--chf-text) !important; } }
+
+/* Buttons. The menu button stays visible next to the title, the others appear on the picture */
+.cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) { display: contents !important; }
+.cardOverlayContainer :is(.cardOverlayButton, .MuiIconButton-root, .MuiButton-root):not(.cardOverlayFab-primary) { position: absolute; top: 8px; inset-inline-end: 8px; inset-inline-start: auto; bottom: auto; width: 36px !important; height: 36px !important; min-width: 0; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; border: 0 !important; border-radius: 50% !important; background: rgb(0 0 0 / 0.6) !important; color: #fff !important; opacity: 0; transition: opacity 0.25s ease, background var(--chf-fast) !important; }
+.cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :nth-last-child(3) { inset-inline-end: 50px; }
+.cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :last-child:has(.more_vert, [data-testid="MoreVertIcon"]) { color-scheme: inherit; top: calc(100% + 4px); inset-inline-end: -9px; width: 32px !important; height: 32px !important; background: none !important; color: inherit !important; opacity: 1; }
+.cardOverlayContainer:has(.more_vert, [data-testid="MoreVertIcon"]) { color-scheme: inherit; color: var(--chf-text); }
+.cardOverlayButton .cardOverlayButtonIcon { background: none !important; font-size: 1.375rem !important; width: auto; height: auto; padding: 0 !important; }
+.cardOverlayContainer .MuiSvgIcon-root { font-size: 1.375rem; }
+.cardOverlayFab-primary, .cardOverlayContainer > .MuiIconButton-root:not(.MuiButtonGroup-root *) { position: absolute !important; inset: auto !important; top: 50% !important; left: 50% !important; width: 52px !important; height: 52px !important; margin: -26px 0 0 -26px !important; display: grid !important; place-items: center; background: rgb(0 0 0 / 0.6) !important; color: #fff !important; border-radius: 50% !important; font-size: 1rem !important; opacity: 0; transform: none !important; transition: opacity 0.25s ease, background var(--chf-fast) !important; }
+.cardOverlayFab-primary .cardOverlayButtonIcon { font-size: 2rem !important; }
+.cardOverlayContainer > .MuiIconButton-root .MuiSvgIcon-root { font-size: 2rem; }
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardOverlayContainer button:not(:last-child:has(.more_vert, [data-testid="MoreVertIcon"])) { opacity: 1; }
+    .card .cardOverlayContainer button:hover { background: rgb(0 0 0 / 0.85) !important; }
+    .card .cardOverlayContainer button:last-child:has(.more_vert, [data-testid="MoreVertIcon"]):hover { background: var(--chf-tonal-hover) !important; }
+}
+.cardOverlayContainer button:focus-visible { opacity: 1; }
+.cardOverlayButton .playstatebutton-icon-played, .cardOverlayContainer .MuiButtonGroup-root .playstatebutton-icon-played { color: #3ea6ff !important; }
+.ratingbutton-icon-withrating { color: var(--chf-red) !important; }
+
+/* Badges in the lower corner: number of episodes, watched */
+.cardIndicators { inset: auto 8px 8px auto !important; gap: 4px; z-index: 2; }
+:root[dir="rtl"] .cardIndicators { inset: auto auto 8px 8px !important; }
+.playedIndicator, .countIndicator { background: rgb(0 0 0 / 0.7) !important; color: #fff !important; width: auto !important; min-width: 20px; height: 20px !important; border-radius: var(--chf-r-4) !important; font-weight: 500; font-size: 0.75rem; line-height: 1; box-sizing: border-box; padding: 0 5px !important; display: inline-flex; align-items: center; justify-content: center; gap: 3px; box-shadow: none; }
+.countIndicator::before { content: "\e05f"; font: 1rem/1 "Channelfin Icons"; }
+.playedIndicator { padding: 0 2px !important; }
+.playedIndicator .indicatorIcon { font-size: 1rem; }
+svg.indicatorIcon { width: 16px !important; height: 16px !important; flex: none; fill: currentColor; }   /* library view: an SVG instead of a font icon, would collapse to 0 px otherwise */
+.timerIndicator { color: var(--chf-red) !important; }
+/* Progress along the lower edge, full once something is watched */
+.innerCardFooter { background: none !important; padding: 0 !important; inset: auto 0 0 !important; z-index: 1; }
+.cardIndicators:has(~ .innerCardFooter .itemProgressBar), .cardImageContainer:has(.itemProgressBar, .itemLinearProgress) .cardIndicators { bottom: 12px !important; }
+.itemProgressBar { color-scheme: dark; height: 4px !important; border-radius: 0; background: rgb(255 255 255 / 0.35) !important; overflow: hidden; }
+.itemProgressBarForeground, .itemLinearProgress .MuiLinearProgress-bar { background: linear-gradient(90deg, var(--chf-red) 80%, var(--chf-red-2)) !important; border-radius: 0; }
+.itemLinearProgress { height: 4px !important; border-radius: 0; background: rgb(255 255 255 / 0.35) !important; }
+.MuiLinearProgress-bar { background: var(--chf-red) !important; }
+.cardScalable:has(.playedIndicator)::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; background: linear-gradient(var(--chf-red), var(--chf-red)) bottom / 100% 4px no-repeat; }
+.cardScalable:has(.playedIndicator) .cardIndicators { bottom: 12px !important; }
+
+/* Shows, seasons, collections, playlists and albums: more of them behind the picture */
+.card:is([data-type="Series"], [data-type="Season"], [data-type="BoxSet"], [data-type="Playlist"], [data-type="MusicAlbum"]) .cardScalable::before { content: ""; position: absolute; inset: -5px 10px auto; height: 3px; border-radius: 6px 6px 0 0; background: light-dark(#aaa, #717171); }
+
+/* People and artists: round */
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardPadder { padding-bottom: 100% !important; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) :is(.cardScalable, .cardPadder, .cardImageContainer, .blurhash-canvas) { border-radius: 50% !important; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardImageContainer { background-position: center 18%; background-size: cover; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardText { text-align: center !important; padding-inline: 22px !important; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardText-secondary { padding-inline: 4px !important; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :last-child:has(.more_vert, [data-testid="MoreVertIcon"]) { inset-inline-end: -6px; top: calc(100% + 4px); }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :nth-last-child(n + 2) { top: auto; bottom: 0; inset-inline-end: 0; }
+:is(.personCard, .card[data-type="Person"], .card[data-type="MusicArtist"]) .cardOverlayContainer :is(.cardOverlayButton-br, .MuiButtonGroup-root) > :nth-last-child(3) { display: none !important; }
+
+/* Keyboard / remote */
+.card:focus { outline: none; }
+.card:focus .cardScalable { box-shadow: 0 0 0 2px var(--chf-bg), 0 0 0 5px var(--chf-text); }
+
+/* Multi-select */
+.itemSelectionPanel { border: 3px solid var(--chf-primary) !important; border-radius: var(--chf-r-card); background: color-mix(in srgb, var(--chf-primary) 24%, transparent); z-index: 3; }
+.selectionCommandsPanel { background: var(--chf-main) !important; color: var(--chf-on-main); border-radius: var(--chf-r-12); margin: 12px; padding: 8px 16px !important; box-shadow: var(--chf-shadow); }
+.selectionCommandsPanel .paper-icon-button-light { color: inherit; }
+
+/* A-Z */
+.alphaPicker-fixed-right { right: 4px !important; }
+.alphaPicker-fixed-right .MuiPaper-root, .alphaPicker-fixed-right > * { background: none !important; box-shadow: none !important; }
+.alphaPicker-fixed-right .MuiToggleButton-root { border: 0 !important; background: none; color: var(--chf-dim); font-weight: 500; font-size: 0.6875rem; border-radius: 50% !important; }
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected { color: var(--chf-on-main) !important; background: var(--chf-main) !important; }
+@media (hover: hover) { .alphaPicker-fixed-right .MuiToggleButton-root:hover { color: var(--chf-text); background: var(--chf-tonal-hover); } }
+.alphaPickerButton { border-radius: 50% !important; font-weight: 500; }
+.alphaPickerButton-selected, .alphaPickerButton:hover { color: var(--chf-text) !important; background: var(--chf-tonal); }

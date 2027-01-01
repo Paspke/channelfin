@@ -1,0 +1,2 @@
+/* Channelfin 1.0.0 extra: no coloured light around the picture on details pages. Built file. Load it after the theme. */
+:root:root { --chf-glow: 0; }

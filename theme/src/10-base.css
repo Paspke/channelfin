@@ -1,0 +1,49 @@
+/* ══ 3. BASE ══════════════════════════════════════════════════════════════ */
+html, body, .skinHeader, .emby-button, .emby-input, .emby-select, .emby-textarea, button, input, select, textarea,
+[class*="Mui"]:not(.MuiIcon-root, .material-icons) { font-family: var(--chf-font); }
+html { background: var(--chf-bg); color: var(--chf-text); font-weight: 400; text-rendering: geometricPrecision; }   /* Chromium on Linux rounds the width of every letter otherwise */
+button, input, select, textarea { text-rendering: inherit; }
+h1, h2, h3, .sectionTitle { font-weight: 700; letter-spacing: 0; }
+a { color: var(--chf-primary); }
+::selection { background: var(--chf-primary); color: var(--chf-on); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--chf-dim) 55%, transparent) transparent; }
+
+/* Icons: outlined, and filled once something is selected or plays */
+.material-icons { font-family: "Channelfin Icons", "Material Icons" !important; font-variation-settings: "FILL" 0; }
+.material-icons:is(.play_arrow, .pause, .skip_next, .skip_previous, .fast_forward, .fast_rewind, .stop, .star, .ratingbutton-icon-withrating, .movie, .tv, .music_note, .album, .folder, .person),
+:is(.btnPlay, .buttonActive, .navMenuOption-selected, .cardOverlayFab-primary) .material-icons { font-variation-settings: "FILL" 1; }
+
+/* Page ground: one plain surface. Backdrops only appear on details pages, as the player or the channel banner */
+.backgroundContainer { background: var(--chf-bg) !important; }
+.backgroundContainer.withBackdrop { opacity: 1; }
+.backgroundContainer.backgroundContainer-transparent { background: none !important; }
+:root:not(.layout-mobile, .layout-tv) :is(.padded-left, .emby-scroller):not(.MuiToolbar-root) { padding-left: var(--chf-side) !important; }
+:root:not(.layout-mobile, .layout-tv) :is(.padded-right, .emby-scroller):not(.MuiToolbar-root) { padding-right: var(--chf-side) !important; }
+:root[dir="rtl"] :is(.sectionTitle-cards, .sectionTitleContainer).padded-left { padding-right: var(--chf-side) !important; }
+:root.layout-desktop, :root.layout-mobile { --chf-safe: env(safe-area-inset-top, 0px); }
+
+/* Keyboard focus */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--chf-primary); outline-offset: 2px; }
+.emby-button:focus-visible { outline: 2px solid var(--chf-primary) !important; }   /* Jellyfin takes it off its own buttons with !important */
+:is(.emby-input, .emby-textarea, .emby-select, .mdl-slider, .MuiInputBase-input):focus-visible { outline: none; }
+
+/* Section titles and scroll buttons */
+.sectionTitle { color: var(--chf-text); font-size: 1.25rem; line-height: 1.75rem; }
+.sectionTitleContainer, .sectionTitle-cards { position: relative; z-index: 1; }
+.sectionTitleTextButton { display: inline-flex !important; align-items: center; gap: 2px; border-radius: var(--chf-r-8); color: var(--chf-text); }
+.sectionTitleTextButton .material-icons { color: var(--chf-text); font-size: 1.5rem; }
+@media (hover: hover) { .sectionTitleTextButton:hover { text-decoration: none; background: none !important; color: var(--chf-text) !important; } .sectionTitleTextButton:hover .material-icons { color: var(--chf-primary); } }
+.emby-scrollbuttons { gap: 8px; padding-top: 0 !important; align-items: center; }
+.emby-scrollbuttons-button { width: 36px; height: 36px; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; border: 1px solid var(--chf-line) !important; border-radius: 50% !important; background: none !important; color: var(--chf-text) !important; }
+@media (hover: hover) { .emby-scrollbuttons-button:hover:not(:disabled) { background: var(--chf-tonal-hover) !important; border-color: transparent !important; } }
+.emby-scrollbuttons-button:disabled { opacity: 0.35; }
+
+/* Loading: a turning ring */
+.mdl-spinner { width: 40px; height: 40px; animation: none !important; }
+.mdl-spinner > * { display: none !important; }
+.mdl-spinner::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--chf-tonal-hover); border-top-color: var(--chf-dim); animation: chf-turn 0.9s linear infinite; }
+.mdl-spinner:not(.mdlSpinnerActive) { visibility: hidden; }
+@keyframes chf-turn { to { transform: rotate(1turn); } }
+
+.appfooter { background: none; }
+hr, .MuiDivider-root { border-color: var(--chf-line) !important; }

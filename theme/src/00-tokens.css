@@ -1,0 +1,133 @@
+/* ══ 1. SETTINGS ══════════════════════════════════════════════════════════ */
+:root {
+    /* Corners */
+    --chf-r-4: 4px; --chf-r-8: 8px; --chf-r-12: 12px; --chf-r-16: 16px; --chf-r-pill: 999px;
+    --chf-r-card: var(--chf-r-12);       /* posters, covers, thumbnails */
+    /* Layout */
+    --chf-side: 24px;                    /* page margin */
+    --chf-bar: 56px;                     /* height of the top bar */
+    --chf-guide-wide: 240px;             /* width of the side menu */
+    --chf-guide-slim: 72px;              /* its narrow form: smaller windows and details pages */
+    --chf-guide: 0px;                    /* the width in use, set further down */
+    --chf-logo-size: 24px;               /* height of the logo in the top bar */
+    /* Motion */
+    --chf-fast: 0.15s;                   /* colours of buttons and menus */
+    --chf-hover-time: 0.7s;              /* the soft background behind cards, in and out */
+    --chf-ease: cubic-bezier(0.2, 0, 0, 1);
+    /* Type */
+    --chf-font: "Channelfin Text", Roboto, Arial, system-ui, sans-serif;
+    --chf-title-font: "Channelfin Title", "Channelfin Text", Roboto, Arial, sans-serif;   /* narrow and bold, for headlines */
+}
+
+/* ══ 2. COLOURS ═══════════════════════════════════════════════════════════
+   light-dark(light, dark): "color-scheme" decides which side counts.
+   Every user picks a variant: Settings > Display > Theme */
+:root, :root[data-theme] {
+    color-scheme: dark;
+    --chf-bg: light-dark(#fff, #0f0f0f);
+    --chf-s0: light-dark(#f9f9f9, #181818);          /* quiet areas */
+    --chf-s1: light-dark(#f2f2f2, #212121);          /* boxes, music bar */
+    --chf-s2: light-dark(#fff, #282828);             /* menus and dialogs */
+    --chf-s3: light-dark(#e5e5e5, #3f3f3f);
+    --chf-text: light-dark(#0f0f0f, #f1f1f1);
+    --chf-dim: light-dark(#606060, #aaa);
+    --chf-tonal: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));        /* chips and buttons */
+    --chf-tonal-hover: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.2));
+    --chf-hover: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
+    --chf-press: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.2));
+    --chf-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.2));
+    --chf-edge: light-dark(#8a8a8a, #808080);        /* borders of things you can operate */
+    --chf-main: light-dark(#0f0f0f, #f1f1f1);        /* the main button, the selected chip */
+    --chf-on-main: light-dark(#fff, #0f0f0f);
+    --chf-main-hover: light-dark(#3f3f3f, #d9d9d9);
+    --chf-glass: light-dark(rgb(255 255 255 / 0.9), rgb(15 15 15 / 0.85));     /* top bar over content */
+    --chf-error: light-dark(#c30027, #ff7799);
+    --chf-on-error: light-dark(#fff, #33000a);
+    --chf-star: light-dark(#8a5a00, #ffc24b);
+    --chf-shadow: 0 4px 32px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+    /* Accent. --chf-red: logo, progress, "live". --chf-primary: links, switches, focus */
+    --chf-red: light-dark(#e1002d, #f03);
+    --chf-red-2: #ff2791;
+    --chf-on-red: #fff;
+    --chf-primary: light-dark(#065fd4, #3ea6ff);
+    --chf-on: light-dark(#fff, #0f0f0f);
+    --chf-rgb: 62 166 255;
+}
+@@THEMES@@
+
+/* The bridge to Jellyfin's own colour system */
+:root[data-theme], :root {
+    /* Names from older Jellyfin themes, still read by plugins */
+    --primaryTextColor: var(--chf-text); --secondaryTextColor: var(--chf-dim); --accentTextColor: var(--chf-primary);
+
+    /* Theme Switcher plugin: its selection takes over colours and font */
+    --theme-switcher-background: var(--chf-s1);
+    --theme-switcher-text: var(--chf-text);
+    --theme-switcher-accent: var(--chf-primary);
+    --theme-switcher-accent-text: var(--chf-on);
+    --theme-switcher-font: var(--chf-font);
+    --theme-switcher-scheme: dark;
+
+    --jf-shape-borderRadius: 12px;
+    --jf-card-borderRadius: var(--chf-r-card);
+    --jf-palette-primary-main: var(--chf-primary);
+    --jf-palette-primary-light: var(--chf-primary);
+    --jf-palette-primary-dark: var(--chf-primary);
+    --jf-palette-primary-mainChannel: var(--chf-rgb);
+    --jf-palette-primary-contrastText: var(--chf-on);
+    --jf-palette-secondary-main: var(--chf-dim);
+    --jf-palette-secondary-light: var(--chf-dim);
+    --jf-palette-secondary-dark: var(--chf-dim);
+    --jf-palette-secondary-contrastText: var(--chf-bg);
+    --jf-palette-background-default: var(--chf-bg);
+    --jf-palette-background-paper: var(--chf-s2);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-text-primary: var(--chf-text);
+    --jf-palette-text-secondary: var(--chf-dim);
+    --jf-palette-text-icon: var(--chf-dim);
+    --jf-palette-text-disabled: color-mix(in srgb, var(--chf-text) 45%, transparent);
+    --jf-palette-divider: var(--chf-line);
+    --jf-palette-action-active: var(--chf-text);
+    --jf-palette-action-hover: var(--chf-hover);
+    --jf-palette-action-selected: var(--chf-tonal);
+    --jf-palette-action-focus: var(--chf-press);
+    --jf-palette-action-disabled: color-mix(in srgb, var(--chf-text) 40%, transparent);
+    --jf-palette-action-disabledBackground: var(--chf-tonal);
+    --jf-palette-error-main: var(--chf-error);
+    --jf-palette-error-light: var(--chf-error);
+    --jf-palette-error-contrastText: var(--chf-on-error);
+    --jf-palette-starIcon-main: var(--chf-star);
+    --jf-palette-AppBar-defaultBg: transparent;
+    --jf-palette-AppBar-darkBg: transparent;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-AppBar-darkColor: var(--chf-text);
+    --jf-palette-Button-inheritContainedBg: var(--chf-tonal);
+    --jf-palette-Button-inheritContainedHoverBg: var(--chf-tonal-hover);
+    --jf-palette-FilledInput-bg: var(--chf-s1);
+    --jf-palette-FilledInput-hoverBg: var(--chf-s1);
+    --jf-palette-FilledInput-disabledBg: var(--chf-s0);
+    --jf-palette-FilledInput-borderColor: var(--chf-dim);
+    --jf-palette-SnackbarContent-bg: var(--chf-main);
+    --jf-palette-SnackbarContent-color: var(--chf-on-main);
+    --jf-palette-Tooltip-bg: light-dark(#606060, #616161);
+    --jf-palette-Skeleton-bg: var(--chf-s1);
+    --jf-palette-LinearProgress-primaryBg: var(--chf-tonal-hover);
+    --jf-palette-Slider-primaryTrack: var(--chf-s3);
+    --jf-palette-TableCell-border: var(--chf-line);
+    --jf-palette-Chip-defaultBorder: var(--chf-line);
+    --jf-palette-Avatar-defaultBg: var(--chf-s3);
+
+    /* Jellyfin's Apple TV theme has these the other way round */
+    --jf-palette-text-primaryChannel: 255 255 255; --jf-palette-text-secondaryChannel: 255 255 255; --jf-palette-action-activeChannel: 255 255 255; --jf-palette-action-selectedChannel: 255 255 255; --jf-palette-dividerChannel: 255 255 255;
+    --jf-palette-common-background: #000; --jf-palette-common-backgroundChannel: 0 0 0; --jf-palette-common-onBackground: #fff; --jf-palette-common-onBackgroundChannel: 255 255 255;
+}
+
+/* Only where CSS cannot tell light from dark by itself */
+@@LIGHT:start@@
+:root[data-theme="light"] {
+    color-scheme: light; --theme-switcher-scheme: light; --chf-glow: 0;
+    --jf-palette-text-primaryChannel: 0 0 0; --jf-palette-text-secondaryChannel: 0 0 0; --jf-palette-action-activeChannel: 0 0 0; --jf-palette-action-selectedChannel: 0 0 0; --jf-palette-dividerChannel: 0 0 0;
+    --jf-palette-common-background: #fff; --jf-palette-common-backgroundChannel: 255 255 255; --jf-palette-common-onBackground: #000; --jf-palette-common-onBackgroundChannel: 0 0 0;
+}
+@@LIGHT:end@@

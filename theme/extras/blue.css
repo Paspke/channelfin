@@ -1,0 +1,5 @@
+/* Channelfin 1.0.0 extra: blue instead of red. Built file. Load it after the theme. */
+:root:root:root {
+    --chf-red: light-dark(#065fd4, #3ea6ff); --chf-red-2: #7d81fc; --chf-on-red: light-dark(#fff, #0f0f0f);
+    --chf-primary: light-dark(#065fd4, #3ea6ff); --chf-rgb: 62 166 255;
+}
