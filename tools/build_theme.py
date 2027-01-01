@@ -2,7 +2,7 @@
 Usage: python tools/build_theme.py   Needs nothing but Python"""
 import base64, json, pathlib, re
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 root = pathlib.Path(__file__).resolve().parent.parent
 font = lambda name: f'url("data:font/woff2;base64,{base64.b64encode((root / "theme/fonts" / name).read_bytes()).decode()}") format("woff2")'
 outlines = json.loads((root / "tools/outlines.json").read_text())

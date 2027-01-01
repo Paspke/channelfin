@@ -1,4 +1,4 @@
-/* Channelfin 1.0.0 extra: teal instead of red. Built file. Load it after the theme. */
+/* Channelfin 1.0.1 extra: teal instead of red. Built file. Load it after the theme. */
 :root:root:root {
     --chf-red: light-dark(#00673c, #00c474); --chf-red-2: #3ea6ff; --chf-on-red: light-dark(#fff, #0f0f0f);
     --chf-primary: light-dark(#00673c, #00c474); --chf-rgb: 0 196 116;

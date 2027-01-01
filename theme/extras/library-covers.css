@@ -1,4 +1,4 @@
-/* Channelfin 1.0.0 extra: library covers, for channelfin-no-covers.css. Built file. Load it after the theme. */
+/* Channelfin 1.0.1 extra: library covers, for channelfin-no-covers.css. Built file. Load it after the theme. */
 /* ══ 25. LIBRARY COVERS ═══════════════════════════════════════════════════ */
 .card:is([data-type=CollectionFolder], [data-type=UserView]):is([data-collectiontype=movies], [data-collectiontype=tvshows], [data-collectiontype=boxsets], [data-collectiontype=livetv], [data-collectiontype=books], [data-collectiontype=music], [data-collectiontype=musicvideos], [data-collectiontype=playlists]) .cardScalable { container-type: inline-size; }
 .card:is([data-type=CollectionFolder], [data-type=UserView]):is([data-collectiontype=movies], [data-collectiontype=tvshows], [data-collectiontype=boxsets], [data-collectiontype=livetv], [data-collectiontype=books], [data-collectiontype=music], [data-collectiontype=musicvideos], [data-collectiontype=playlists]) :is(.cardImageIcon, .blurhash-canvas, .cardText) { display: none; }

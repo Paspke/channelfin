@@ -374,6 +374,7 @@ body:not(:has(.MuiAppBar-root .MuiStack-root > :nth-child(2))):has(.nowPlayingBa
 /* ── Strips on the details page (Achievement Badges, Jellyfin Enhanced) ── */
 :root:not(.layout-mobile) #itemDetailPage :is(#ab-detail-ribbon, .je-awards-section) { grid-column: 2; grid-row: 12; }
 :root:not(.layout-mobile) #itemDetailPage .je-awards-section { grid-column: 1 / -1; grid-row: 13; margin: 24px 0 0 !important; }
+:root:not(.layout-mobile) #itemDetailPage:has(@@WATCH@@) :is(#ab-detail-ribbon, .je-awards-section) { grid-column: 1 / 3; grid-row: auto; margin: 16px 0 0 !important; }
 #ab-detail-ribbon { background: var(--chf-s2) !important; border: 0 !important; border-radius: var(--chf-r-8) !important; padding: 7px 14px !important; margin: 16px 0 0 !important; width: fit-content !important; max-width: 100%; box-sizing: border-box; font-size: 0.8125rem !important; font-weight: 500; color: var(--chf-dim) !important; box-shadow: none !important; }
 .je-awards-section { border: 0 !important; border-radius: var(--chf-r-16) !important; background: var(--chf-s1) !important; box-shadow: none !important; overflow: hidden; }
 .je-awards-section, .je-awards-section :is(.je-awards-wordmark, .je-awards-stats, .je-awards-stats *, .je-awards-row-name, .je-awards-row-year, .je-awards-recipients) { color: var(--chf-text) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important; }

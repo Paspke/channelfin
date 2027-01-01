@@ -1,5 +1,5 @@
 /*!
- * Channelfin 1.0.0: a video site look for Jellyfin 12
+ * Channelfin 1.0.1: a video site look for Jellyfin 12
  * MIT License. Built file, please edit theme/src instead. Not affiliated with any video platform.
  * Fonts: Roboto (SIL OFL 1.1), Material Symbols Rounded (Apache 2.0), both as small subsets
  */
@@ -714,11 +714,12 @@ select option:checked { background-color: light-dark(#e5e5e5, #535353) !importan
 @media (max-width: 1060px) { :root:not(.layout-mobile) { --chf-w-main: calc(var(--chf-w-room) - 48px); --chf-w-left: 24px; --chf-w-height: min(var(--chf-w-main) * 9 / 16, 100vh - 200px); } }
 :root:not(.layout-mobile) #itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Episode"], [data-type="MusicVideo"], [data-type="Video"], [data-type="Trailer"])) {
     & .detailPageWrapperContainer {
-        display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--chf-w-aside) + 24px); grid-template-rows: var(--chf-w-height) repeat(48, auto) 1fr; align-items: start;
-        margin-inline-start: var(--chf-w-left); width: calc(var(--chf-w-main) + var(--chf-w-aside) + 24px); padding: 24px 0 64px; box-sizing: border-box;
+        display: grid; grid-template-columns: minmax(0, 324px) minmax(0, 1fr) calc(var(--chf-w-aside) + 24px); grid-template-rows: var(--chf-w-height) repeat(49, auto) 1fr; align-items: start;
+        margin-inline-start: var(--chf-w-left); width: calc(var(--chf-w-main) + var(--chf-w-aside) + 24px); max-width: calc(var(--chf-w-main) + var(--chf-w-aside) + 24px); padding: 24px 0 64px; box-sizing: border-box;
     }
     & :is(.detailPagePrimaryContainer, .detailRibbon, .infoWrapper, .nameContainer, .detailPagePrimaryContent, .detailSection, .detailSectionContent, .detailPageSecondaryContainer) { display: contents !important; }
-    & .detailPageWrapperContainer :is(.nameContainer > *, .itemMiscInfo, .mainDetailButtons, .tagline, .overview, .overview-controls, .trackSelections, .recordingFields, #seriesAirTime, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup, .detailVerticalSection, .programGuideSection, .collectionItems) { grid-column: 1 / 3; min-width: 0; }
+    & .detailPageWrapperContainer :where(.nameContainer > *, .itemMiscInfo, .mainDetailButtons, .tagline, .overview, .overview-controls, .trackSelections, .recordingFields, #seriesAirTime, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup, .detailVerticalSection, .programGuideSection, .collectionItems) { grid-column: 1 / 3; min-width: 0; }
+    & :where(.detailSection, .detailSectionContent, .detailPageSecondaryContainer) > * { grid-column: 1 / 3; min-width: 0; }
 
     /* the picture, 16:9 */
     & .detailImageContainer.hide-mobile { grid-area: 1 / 1 / 2 / 3; height: 100%; min-width: 0; border-radius: var(--chf-r-12); overflow: hidden; position: relative !important; background: #000; }
@@ -733,24 +734,27 @@ select option:checked { background-color: light-dark(#e5e5e5, #535353) !importan
     & .mainDetailButtons > .btnPlay::before { content: "\e037"; position: absolute; z-index: 2; inset-inline-start: 0; top: 24px; width: var(--chf-w-main); height: var(--chf-w-height); display: grid; place-items: center; border-radius: var(--chf-r-12); font: 2.75rem/1 "Channelfin Icons"; font-variation-settings: "FILL" 1; color: #fff; background: radial-gradient(circle, rgb(0 0 0 / 0.6) 36px, transparent 37px); cursor: pointer; }
     & .mainDetailButtons > .btnPlay .detailButton-content { display: flex; }
 
-    /* title, channel, actions */
-    & .nameContainer > * { grid-row: 2; font: 700 1.25rem/1.75rem var(--chf-font) !important; margin: 12px 0 0 !important; }
-    & .nameContainer > .parentName { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 12px; margin: 12px 24px 0 0 !important; min-height: 40px; max-width: 300px; font: 500 1rem/1.25rem var(--chf-font) !important; }
+    /* title, original title, channel, actions */
+    & .infoWrapper::before { content: ""; grid-area: 3 / 1 / 4 / 3; }   /* keeps auto-placed sections out of the optional original-title row */
+    & .nameContainer > :not(.parentName) { grid-row: 3; font: 400 0.875rem/1.25rem var(--chf-font) !important; color: var(--chf-dim) !important; margin: 2px 0 0 !important; }
+    & .nameContainer > .itemName:not(.originalTitle) { grid-row: 2; font: 700 1.25rem/1.75rem var(--chf-font) !important; color: var(--chf-text) !important; margin: 12px 0 0 !important; }
+    & .nameContainer > .originalTitle { grid-row: 3; font: 400 0.875rem/1.25rem var(--chf-font) !important; color: var(--chf-dim) !important; margin: 2px 0 0 !important; }
+    & .nameContainer > .parentName { grid-column: 1; grid-row: 4; display: flex; align-items: center; gap: 12px; margin: 12px 24px 0 0 !important; min-height: 40px; max-width: 300px; font: 500 1rem/1.25rem var(--chf-font) !important; }
     & .nameContainer > .parentName:first-of-type::before { content: "\e333"; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 22px/1 "Channelfin Icons"; font-variation-settings: "FILL" 1; color: #fff; background: linear-gradient(135deg, var(--chf-red), var(--chf-red-2)); }
-    & .mainDetailButtons { grid-row: 3; margin: 12px 0 0 !important; }
+    & .mainDetailButtons { grid-row: 4; margin: 12px 0 0 !important; }
     & .nameContainer:has(> .parentName) ~ .mainDetailButtons, & .infoWrapper:has(.parentName) ~ .mainDetailButtons { grid-column: 2; justify-content: flex-end; }
 
     /* the description box */
-    & .detailSectionContent::before { content: ""; grid-area: 4 / 1 / 15 / 3; align-self: stretch; margin-top: 12px; border-radius: var(--chf-r-12); background: var(--chf-tonal); }
+    & .detailSectionContent::before { content: ""; grid-area: 5 / 1 / 16 / 3; align-self: stretch; margin-top: 12px; border-radius: var(--chf-r-12); background: var(--chf-tonal); }
     & :is(.itemMiscInfo, .tagline, .overview, .overview-controls, #seriesAirTime, .recordingFields, .itemTags, .itemExternalLinks, .itemGenres, .seriesRecordingEditor, .itemDetailsGroup) { position: relative; padding-inline: 12px !important; }
-    & .itemMiscInfo-primary { grid-row: 5; padding-top: 24px !important; color: var(--chf-text); font-weight: 500; }
-    & .itemMiscInfo-secondary { grid-row: 6; }
-    & .tagline { grid-row: 7; padding-top: 4px; } & .overview { grid-row: 8; padding-top: 2px; } & .overview-controls { grid-row: 9; }
-    & #seriesAirTime, & .recordingFields { grid-row: 10; }
-    & .itemDetailsGroup { grid-row: 11; padding-top: 16px; } & .itemTags { grid-row: 12; padding-top: 12px; } & .itemExternalLinks { grid-row: 13; padding-top: 12px; }
-    & .itemGenres, & .seriesRecordingEditor { grid-row: 14; }
-    & .detailSectionContent::after { content: ""; grid-area: 14 / 1 / 15 / 3; height: 12px; }
-    & .trackSelections { grid-row: 15; margin-top: 12px !important; }
+    & .itemMiscInfo-primary { grid-row: 6; padding-top: 24px !important; color: var(--chf-text); font-weight: 500; }
+    & .itemMiscInfo-secondary { grid-row: 7; }
+    & .tagline { grid-row: 8; padding-top: 4px; } & .overview { grid-row: 9; padding-top: 2px; } & .overview-controls { grid-row: 10; }
+    & #seriesAirTime, & .recordingFields { grid-row: 11; }
+    & .itemDetailsGroup { grid-row: 12; padding-top: 16px; } & .itemTags { grid-row: 13; padding-top: 12px; } & .itemExternalLinks { grid-row: 14; padding-top: 12px; }
+    & .itemGenres, & .seriesRecordingEditor { grid-row: 15; }
+    & .detailSectionContent::after { content: ""; grid-area: 15 / 1 / 16 / 3; height: 12px; }
+    & .trackSelections { grid-row: 16; margin-top: 12px !important; }
 
     /* rows below */
     & .detailVerticalSection { margin-top: 24px; }
@@ -782,7 +786,7 @@ select option:checked { background-color: light-dark(#e5e5e5, #535353) !importan
 }
 @media (max-width: 1060px) {
     :root:not(.layout-mobile) #itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Episode"], [data-type="MusicVideo"], [data-type="Video"], [data-type="Trailer"])) {
-        & .detailPageWrapperContainer { width: var(--chf-w-main); grid-template-columns: auto minmax(0, 1fr) 0; }
+        & .detailPageWrapperContainer { width: var(--chf-w-main); max-width: var(--chf-w-main); grid-template-columns: minmax(0, 324px) minmax(0, 1fr) 0; }
         & :is(.moreFromSeasonSection, #similarCollapsible).moreFromSeasonSection, & #similarCollapsible#similarCollapsible { grid-column: 1 / 3; grid-row: auto; padding: 0; width: auto; margin-top: 24px; --chf-w-aside: var(--chf-w-main); }
     }
 }
@@ -1449,6 +1453,7 @@ body:not(:has(.MuiAppBar-root .MuiStack-root > :nth-child(2))):has(.nowPlayingBa
 /* ── Strips on the details page (Achievement Badges, Jellyfin Enhanced) ── */
 :root:not(.layout-mobile) #itemDetailPage :is(#ab-detail-ribbon, .je-awards-section) { grid-column: 2; grid-row: 12; }
 :root:not(.layout-mobile) #itemDetailPage .je-awards-section { grid-column: 1 / -1; grid-row: 13; margin: 24px 0 0 !important; }
+:root:not(.layout-mobile) #itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Episode"], [data-type="MusicVideo"], [data-type="Video"], [data-type="Trailer"])) :is(#ab-detail-ribbon, .je-awards-section) { grid-column: 1 / 3; grid-row: auto; margin: 16px 0 0 !important; }
 #ab-detail-ribbon { background: var(--chf-s2) !important; border: 0 !important; border-radius: var(--chf-r-8) !important; padding: 7px 14px !important; margin: 16px 0 0 !important; width: fit-content !important; max-width: 100%; box-sizing: border-box; font-size: 0.8125rem !important; font-weight: 500; color: var(--chf-dim) !important; box-shadow: none !important; }
 .je-awards-section { border: 0 !important; border-radius: var(--chf-r-16) !important; background: var(--chf-s1) !important; box-shadow: none !important; overflow: hidden; }
 .je-awards-section, .je-awards-section :is(.je-awards-wordmark, .je-awards-stats, .je-awards-stats *, .je-awards-row-name, .je-awards-row-year, .je-awards-recipients) { color: var(--chf-text) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important; }

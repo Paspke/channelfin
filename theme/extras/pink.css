@@ -1,4 +1,4 @@
-/* Channelfin 1.0.0 extra: pink instead of red. Built file. Load it after the theme. */
+/* Channelfin 1.0.1 extra: pink instead of red. Built file. Load it after the theme. */
 :root:root:root {
     --chf-red: light-dark(#b01c62, #fc7aba); --chf-red-2: #dd98ff; --chf-on-red: light-dark(#fff, #0f0f0f);
     --chf-primary: light-dark(#b01c62, #fc7aba); --chf-rgb: 252 122 186;

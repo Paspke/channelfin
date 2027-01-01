@@ -1,4 +1,4 @@
-/* Channelfin 1.0.0 extra: black background for OLED screens, in dark. Built file. Load it after the theme. */
+/* Channelfin 1.0.1 extra: black background for OLED screens, in dark. Built file. Load it after the theme. */
 :root:root:root:root {
     --chf-bg: light-dark(#fff, #000); --chf-s0: light-dark(#f9f9f9, #0c0c0c); --chf-s1: light-dark(#f2f2f2, #161616); --chf-s2: light-dark(#fff, #1e1e1e); --chf-glass: light-dark(rgb(255 255 255 / 0.9), rgb(0 0 0 / 0.85));
 }
